@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --font-display: var(--font-instrument-serif);
+  --font-sans: var(--font-schibsted);
+  --font-mono: var(--font-dm-mono);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-rule: var(--line);
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-ink);
+}
+
+@layer components {
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+}
+
+:root, .theme-day {
+  --focus: var(--color-ink);
+}
+
+.theme-day {
+  --bg: var(--color-sand);
+  --fg: var(--color-ink);
+  --muted: var(--color-umber);
+  --line: var(--color-line-day);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.theme-dusk {
+  --bg: var(--color-dusk);
+  --fg: var(--color-sand);
+  --muted: var(--color-stone);
+  --line: var(--color-line);
+  --focus: var(--color-amber);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.theme-night {
+  --bg: var(--color-ink);
+  --fg: var(--color-sand);
+  --muted: var(--color-stone);
+  --line: var(--color-line);
+  --focus: var(--color-amber);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+@keyframes tag-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.tag-in { animation: tag-in 0.5s var(--motion-ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tag-in { animation: none; }
+}

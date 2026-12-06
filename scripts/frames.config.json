@@ -1,0 +1,16 @@
+{
+  "budgetMB": { "desktop": 10, "mobile": 6 },
+  "sets": {
+    "desktop": { "width": 1280, "quality": 55 },
+    "mobile": { "width": 720, "quality": 50 }
+  },
+  "sequences": [
+    { "id": "sky", "src": "a1-sky", "frames": { "desktop": 48, "mobile": 40 } },
+    { "id": "tower", "src": "a2-tower", "frames": { "desktop": 56, "mobile": 48 } },
+    { "id": "inside", "src": "a34-inside", "frames": { "desktop": 80, "mobile": 64 } }
+  ],
+  "images": [
+    { "id": "layers", "src": "a5-layers", "width": { "desktop": 1600, "mobile": 800 }, "quality": 70 },
+    { "id": "daynight", "src": "a6-daynight", "width": { "desktop": 1600, "mobile": 900 }, "quality": 68 }
+  ]
+}

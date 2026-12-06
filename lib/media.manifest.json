@@ -1,0 +1,175 @@
+{
+  "sequences": {
+    "sky": {
+      "desktop": {
+        "count": 48,
+        "width": 1280,
+        "height": 720,
+        "bytes": 901564,
+        "path": "/frames/sky/desktop"
+      },
+      "mobile": {
+        "count": 40,
+        "width": 720,
+        "height": 1280,
+        "bytes": 704756,
+        "path": "/frames/sky/mobile"
+      }
+    },
+    "tower": {
+      "desktop": {
+        "count": 56,
+        "width": 1280,
+        "height": 720,
+        "bytes": 1052028,
+        "path": "/frames/tower/desktop"
+      },
+      "mobile": {
+        "count": 48,
+        "width": 720,
+        "height": 1280,
+        "bytes": 846442,
+        "path": "/frames/tower/mobile"
+      }
+    },
+    "inside": {
+      "desktop": {
+        "count": 80,
+        "width": 1280,
+        "height": 720,
+        "bytes": 1501430,
+        "path": "/frames/inside/desktop"
+      },
+      "mobile": {
+        "count": 64,
+        "width": 720,
+        "height": 1280,
+        "bytes": 1127392,
+        "path": "/frames/inside/mobile"
+      }
+    }
+  },
+  "images": {
+    "layers": {
+      "desktop": {
+        "items": [
+          {
+            "name": "1-full",
+            "width": 1600,
+            "height": 1067,
+            "src": "/img/layers/desktop/1-full.webp"
+          },
+          {
+            "name": "2-top",
+            "width": 1600,
+            "height": 1067,
+            "src": "/img/layers/desktop/2-top.webp"
+          },
+          {
+            "name": "3-middle",
+            "width": 1600,
+            "height": 1067,
+            "src": "/img/layers/desktop/3-middle.webp"
+          },
+          {
+            "name": "4-bottom",
+            "width": 1600,
+            "height": 1067,
+            "src": "/img/layers/desktop/4-bottom.webp"
+          },
+          {
+            "name": "5-slab",
+            "width": 1600,
+            "height": 1067,
+            "src": "/img/layers/desktop/5-slab.webp"
+          }
+        ],
+        "bytes": 23552
+      },
+      "mobile": {
+        "items": [
+          {
+            "name": "1-full",
+            "width": 800,
+            "height": 533,
+            "src": "/img/layers/mobile/1-full.webp"
+          },
+          {
+            "name": "2-top",
+            "width": 800,
+            "height": 533,
+            "src": "/img/layers/mobile/2-top.webp"
+          },
+          {
+            "name": "3-middle",
+            "width": 800,
+            "height": 533,
+            "src": "/img/layers/mobile/3-middle.webp"
+          },
+          {
+            "name": "4-bottom",
+            "width": 800,
+            "height": 533,
+            "src": "/img/layers/mobile/4-bottom.webp"
+          },
+          {
+            "name": "5-slab",
+            "width": 800,
+            "height": 533,
+            "src": "/img/layers/mobile/5-slab.webp"
+          }
+        ],
+        "bytes": 7500
+      }
+    },
+    "daynight": {
+      "desktop": {
+        "items": [
+          {
+            "name": "day",
+            "width": 1600,
+            "height": 900,
+            "src": "/img/daynight/desktop/day.webp"
+          },
+          {
+            "name": "dusk",
+            "width": 1600,
+            "height": 900,
+            "src": "/img/daynight/desktop/dusk.webp"
+          },
+          {
+            "name": "night",
+            "width": 1600,
+            "height": 900,
+            "src": "/img/daynight/desktop/night.webp"
+          }
+        ],
+        "bytes": 14866
+      },
+      "mobile": {
+        "items": [
+          {
+            "name": "day",
+            "width": 900,
+            "height": 506,
+            "src": "/img/daynight/mobile/day.webp"
+          },
+          {
+            "name": "dusk",
+            "width": 900,
+            "height": 506,
+            "src": "/img/daynight/mobile/dusk.webp"
+          },
+          {
+            "name": "night",
+            "width": 900,
+            "height": 506,
+            "src": "/img/daynight/mobile/night.webp"
+          }
+        ],
+        "bytes": 6464
+      }
+    }
+  },
+  "generatedAt": "2026-12-06T10:19:47.785Z"
+}
