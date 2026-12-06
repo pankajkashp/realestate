@@ -22,6 +22,15 @@ const findVideo = (dir, set) => {
   return f ? join(dir, f) : null;
 };
 
+const countFrames = async (file) => {
+  const out = await run(ffmpeg, ["-i", file], { maxBuffer: 1 << 20 }).catch((e) => e);
+  const text = String(out.stderr ?? "");
+  const d = text.match(/Duration: (\d+):(\d+):([\d.]+)/);
+  const f = text.match(/([\d.]+) fps/);
+  if (!d || !f) return 0;
+  return Math.round((+d[1] * 3600 + +d[2] * 60 + +d[3]) * +f[1]);
+};
+
 const listImages = (dir) => (existsSync(dir) ? readdirSync(dir).filter((n) => IMAGE.includes(extname(n).toLowerCase())).sort() : []);
 
 const dirBytes = (dir) => (existsSync(dir) ? readdirSync(dir).reduce((s, n) => s + statSync(join(dir, n)).size, 0) : 0);
@@ -44,8 +53,16 @@ async function exportSequence(seq, set, manifest) {
   const { width, quality } = config.sets[set];
   const count = seq.frames[set];
   const tmp = mkdtempSync(join(tmpdir(), `tower-${seq.id}-`));
-  const vf = [crop ? "crop=ih*9/16:ih" : null, `scale=${width}:-2:flags=lanczos`].filter(Boolean).join(",");
-  await run(ffmpeg, ["-v", "error", "-i", file, "-vf", vf, "-vsync", "0", join(tmp, "%05d.png")]);
+  const total = await countFrames(file);
+  const k = total > 1 ? (count - 1) / (total - 1) : 1;
+  const pickExpr = `select=eq(n\\,0)+gt(floor(n*${k})\\,floor((n-1)*${k}))`;
+  const vf = [k < 1 ? pickExpr : null, crop ? "crop=ih*9/16:ih" : null, `scale=${width}:-2:flags=lanczos`].filter(Boolean).join(",");
+  try {
+    await run(ffmpeg, ["-v", "error", "-i", file, "-vf", vf, "-vsync", "0", join(tmp, "%05d.png")]);
+  } catch (e) {
+    rmSync(tmp, { recursive: true, force: true });
+    throw e;
+  }
 
   const all = readdirSync(tmp).filter((n) => n.endsWith(".png")).sort();
   if (all.length === 0) throw new Error(`no frames decoded from ${file}`);
@@ -64,7 +81,7 @@ async function exportSequence(seq, set, manifest) {
 
   const bytes = dirBytes(out);
   manifest.sequences[seq.id] ??= {};
-  manifest.sequences[seq.id][set] = { count: n, width: meta.width, height: meta.height, bytes, path: `/frames/${seq.id}/${set}` };
+  manifest.sequences[seq.id][set] = { count: n, width: meta.width, height: meta.height, bytes, path: `/frames/${seq.id}/${set}`, v: Date.now().toString(36) };
   if (crop) console.log(`  note ${seq.id}/mobile: cropped from desktop video (add a 9:16 mobile video for best result)`);
 }
 
@@ -84,7 +101,7 @@ async function exportImages(group, set, manifest) {
   for (const f of files) {
     const name = basename(f, extname(f)).toLowerCase().replace(/[^a-z0-9-]+/g, "-");
     const info = await sharp(join(from, f)).resize({ width: group.width[set], withoutEnlargement: true }).webp({ quality: group.quality, effort: 6 }).toFile(join(out, `${name}.webp`));
-    items.push({ name, width: info.width, height: info.height, src: `/img/${group.id}/${set}/${name}.webp` });
+    items.push({ name, width: info.width, height: info.height, src: `/img/${group.id}/${set}/${name}.webp?v=${Date.now().toString(36)}` });
   }
   manifest.images[group.id] ??= {};
   manifest.images[group.id][set] = { items, bytes: dirBytes(out) };

@@ -2,7 +2,7 @@ import { site } from "@/lib/site";
 
 export function SiteHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 text-fg">
+    <header className="fixed inset-x-0 top-0 z-40 bg-[linear-gradient(to_bottom,var(--bg)_35%,transparent)] text-fg">
       <div className="mx-auto flex max-w-content items-center justify-between px-5 py-4 md:px-6">
         <a href="#sky" className="label font-medium">{site.brand}</a>
         <span className="label hidden text-muted md:inline">{site.city} · Demo project</span>

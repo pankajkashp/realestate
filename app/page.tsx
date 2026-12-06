@@ -1,10 +1,15 @@
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
 import { MobileBar } from "@/components/site/MobileBar";
-import { NextUp } from "@/components/site/NextUp";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { Units } from "@/components/chapters/Units";
+import { Visit } from "@/components/chapters/Visit";
+import { Concierge } from "@/components/concierge/Concierge";
 import { Sky } from "@/components/chapters/Sky";
 import { Tower } from "@/components/chapters/Tower";
 import { Inside } from "@/components/chapters/Inside";
+import { DayNight } from "@/components/chapters/DayNight";
+import { Neighbourhood } from "@/components/chapters/Neighbourhood";
 
 export default function Home() {
   return (
@@ -18,9 +23,14 @@ export default function Home() {
         <Sky />
         <Tower />
         <Inside />
-        <NextUp />
+        <DayNight />
+        <Neighbourhood />
+        <Units />
+        <Visit />
       </main>
+      <SiteFooter />
       <MobileBar />
+      <Concierge />
     </>
   );
 }

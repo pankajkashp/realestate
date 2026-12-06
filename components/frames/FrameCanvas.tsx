@@ -61,6 +61,15 @@ export function FrameCanvas({ id, trigger, onProgress, portion = 1, className = 
     };
 
     const draw = () => {
+      const base = Math.floor(state.frame);
+      const mix = state.frame - base;
+      const a = frames[base];
+      const b = frames[base + 1];
+      if (a && b && mix > 0.01) {
+        drawCover(canvas, a);
+        drawCover(canvas, b, mix);
+        return;
+      }
       const img = nearest(Math.round(state.frame));
       if (img) drawCover(canvas, img);
     };

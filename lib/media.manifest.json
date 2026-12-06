@@ -5,47 +5,53 @@
         "count": 48,
         "width": 1280,
         "height": 720,
-        "bytes": 901564,
-        "path": "/frames/sky/desktop"
+        "bytes": 2081028,
+        "path": "/frames/sky/desktop",
+        "v": "mxca43ut"
       },
       "mobile": {
         "count": 40,
         "width": 720,
-        "height": 1280,
-        "bytes": 704756,
-        "path": "/frames/sky/mobile"
+        "height": 1278,
+        "bytes": 1451772,
+        "path": "/frames/sky/mobile",
+        "v": "mxca48me"
       }
     },
     "tower": {
       "desktop": {
-        "count": 56,
+        "count": 44,
         "width": 1280,
         "height": 720,
-        "bytes": 1052028,
-        "path": "/frames/tower/desktop"
+        "bytes": 3008950,
+        "path": "/frames/tower/desktop",
+        "v": "mxca4gng"
       },
       "mobile": {
-        "count": 48,
+        "count": 36,
         "width": 720,
-        "height": 1280,
-        "bytes": 846442,
-        "path": "/frames/tower/mobile"
+        "height": 1278,
+        "bytes": 1778412,
+        "path": "/frames/tower/mobile",
+        "v": "mxca4mku"
       }
     },
     "inside": {
       "desktop": {
-        "count": 80,
+        "count": 96,
         "width": 1280,
         "height": 720,
-        "bytes": 1501430,
-        "path": "/frames/inside/desktop"
+        "bytes": 3234634,
+        "path": "/frames/inside/desktop",
+        "v": "mxcb6o21"
       },
       "mobile": {
-        "count": 64,
+        "count": 72,
         "width": 720,
-        "height": 1280,
-        "bytes": 1127392,
-        "path": "/frames/inside/mobile"
+        "height": 1278,
+        "bytes": 1564674,
+        "path": "/frames/inside/mobile",
+        "v": "mxcb6tit"
       }
     }
   },
@@ -57,34 +63,34 @@
             "name": "1-full",
             "width": 1600,
             "height": 1067,
-            "src": "/img/layers/desktop/1-full.webp"
+            "src": "/img/layers/desktop/1-full.webp?v=mxcbjxv2"
           },
           {
             "name": "2-top",
             "width": 1600,
-            "height": 1067,
-            "src": "/img/layers/desktop/2-top.webp"
+            "height": 900,
+            "src": "/img/layers/desktop/2-top.webp?v=mxcbjy1a"
           },
           {
             "name": "3-middle",
             "width": 1600,
-            "height": 1067,
-            "src": "/img/layers/desktop/3-middle.webp"
+            "height": 900,
+            "src": "/img/layers/desktop/3-middle.webp?v=mxcbjy77"
           },
           {
             "name": "4-bottom",
             "width": 1600,
-            "height": 1067,
-            "src": "/img/layers/desktop/4-bottom.webp"
+            "height": 900,
+            "src": "/img/layers/desktop/4-bottom.webp?v=mxcbjyd5"
           },
           {
             "name": "5-slab",
             "width": 1600,
             "height": 1067,
-            "src": "/img/layers/desktop/5-slab.webp"
+            "src": "/img/layers/desktop/5-slab.webp?v=mxcbjyfs"
           }
         ],
-        "bytes": 23552
+        "bytes": 338660
       },
       "mobile": {
         "items": [
@@ -92,34 +98,34 @@
             "name": "1-full",
             "width": 800,
             "height": 533,
-            "src": "/img/layers/mobile/1-full.webp"
+            "src": "/img/layers/mobile/1-full.webp?v=mxcbjyh4"
           },
           {
             "name": "2-top",
             "width": 800,
-            "height": 533,
-            "src": "/img/layers/mobile/2-top.webp"
+            "height": 450,
+            "src": "/img/layers/mobile/2-top.webp?v=mxcbjyjf"
           },
           {
             "name": "3-middle",
             "width": 800,
-            "height": 533,
-            "src": "/img/layers/mobile/3-middle.webp"
+            "height": 450,
+            "src": "/img/layers/mobile/3-middle.webp?v=mxcbjylv"
           },
           {
             "name": "4-bottom",
             "width": 800,
-            "height": 533,
-            "src": "/img/layers/mobile/4-bottom.webp"
+            "height": 450,
+            "src": "/img/layers/mobile/4-bottom.webp?v=mxcbjyoi"
           },
           {
             "name": "5-slab",
             "width": 800,
             "height": 533,
-            "src": "/img/layers/mobile/5-slab.webp"
+            "src": "/img/layers/mobile/5-slab.webp?v=mxcbjypu"
           }
         ],
-        "bytes": 7500
+        "bytes": 120512
       }
     },
     "daynight": {
@@ -129,47 +135,47 @@
             "name": "day",
             "width": 1600,
             "height": 900,
-            "src": "/img/daynight/desktop/day.webp"
+            "src": "/img/daynight/desktop/day.webp?v=mxcamrf7"
           },
           {
             "name": "dusk",
             "width": 1600,
             "height": 900,
-            "src": "/img/daynight/desktop/dusk.webp"
+            "src": "/img/daynight/desktop/dusk.webp?v=mxcamrni"
           },
           {
             "name": "night",
             "width": 1600,
             "height": 900,
-            "src": "/img/daynight/desktop/night.webp"
+            "src": "/img/daynight/desktop/night.webp?v=mxcamru0"
           }
         ],
-        "bytes": 14866
+        "bytes": 290206
       },
       "mobile": {
         "items": [
           {
             "name": "day",
             "width": 900,
-            "height": 506,
-            "src": "/img/daynight/mobile/day.webp"
+            "height": 507,
+            "src": "/img/daynight/mobile/day.webp?v=mxcams36"
           },
           {
             "name": "dusk",
             "width": 900,
-            "height": 506,
-            "src": "/img/daynight/mobile/dusk.webp"
+            "height": 507,
+            "src": "/img/daynight/mobile/dusk.webp?v=mxcams6y"
           },
           {
             "name": "night",
             "width": 900,
-            "height": 506,
-            "src": "/img/daynight/mobile/night.webp"
+            "height": 507,
+            "src": "/img/daynight/mobile/night.webp?v=mxcamsaw"
           }
         ],
-        "bytes": 6464
+        "bytes": 120152
       }
     }
   },
-  "generatedAt": "2026-12-06T10:19:47.785Z"
+  "generatedAt": "2026-12-06T20:53:48.546Z"
 }

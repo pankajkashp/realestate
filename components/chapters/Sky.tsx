@@ -14,7 +14,7 @@ export function Sky() {
   const onProgress = useCallback((p: number) => {
     const el = copy.current;
     if (!el) return;
-    const out = clamp((p - 0.45) / 0.35);
+    const out = clamp((p - 0.2) / 0.25);
     el.style.opacity = String(1 - out);
     el.style.transform = `translateY(${-out * 48}px)`;
   }, []);

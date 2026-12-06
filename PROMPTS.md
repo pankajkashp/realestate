@@ -1,6 +1,8 @@
 # PROMPTS.md
 
 ## Asset prompts (I generate with an AI image/video tool)
+Step-by-step version with exact files, keyframes and folders: see ASSETS.md (follow that one).
+
 Common: cinematic, natural light, photoreal architectural visualization, no people, no text, no logos, no brand names, same tower design in every shot. Generate desktop 16:9 and mobile 9:16 versions. Keep reference image from A2 and reuse it for consistency.
 
 A1 Sky descent (video 6-8s)

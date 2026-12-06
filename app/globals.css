@@ -84,3 +84,28 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .tag-in { animation: none; }
 }
+
+.time-slider {
+  appearance: none;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+.time-slider::-webkit-slider-runnable-track { height: 2px; background: var(--fg); opacity: 0.9; }
+.time-slider::-moz-range-track { height: 2px; background: var(--fg); }
+.time-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-amber);
+  border: 2px solid var(--color-ink);
+}
+.time-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--color-amber);
+  border: 2px solid var(--color-ink);
+}

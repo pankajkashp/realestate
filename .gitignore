@@ -26,3 +26,5 @@ next-env.d.ts
 /assets-src/
 /.playwright-mcp/
 /screenshots/tmp/
+
+/.data/

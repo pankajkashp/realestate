@@ -2,7 +2,7 @@ import manifest from "./media.manifest.json";
 
 export type MediaSet = "desktop" | "mobile";
 
-export type SequenceSet = { count: number; width: number; height: number; bytes: number; path: string };
+export type SequenceSet = { count: number; width: number; height: number; bytes: number; path: string; v?: string };
 
 export type Sequence = Partial<Record<MediaSet, SequenceSet>>;
 
@@ -12,7 +12,7 @@ const sequences = manifest.sequences as Record<string, Sequence>;
 
 export const getSequence = (id: SequenceId): Sequence => sequences[id] ?? {};
 
-export const frameUrl = (s: SequenceSet, index: number) => `${s.path}/frame-${String(index + 1).padStart(4, "0")}.webp`;
+export const frameUrl = (s: SequenceSet, index: number) => `${s.path}/frame-${String(index + 1).padStart(4, "0")}.webp${s.v ? `?v=${s.v}` : ""}`;
 
 export const MOBILE_QUERY = "(max-width: 767px)";
 

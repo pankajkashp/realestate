@@ -1,11 +1,13 @@
-export function drawCover(canvas: HTMLCanvasElement, img: HTMLImageElement) {
+export function drawCover(canvas: HTMLCanvasElement, img: HTMLImageElement, alpha = 1) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
+  ctx.globalAlpha = alpha;
   const { width: cw, height: ch } = canvas;
   const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
   const w = img.naturalWidth * scale;
   const h = img.naturalHeight * scale;
   ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+  ctx.globalAlpha = 1;
 }
 
 export function fitCanvas(canvas: HTMLCanvasElement) {
