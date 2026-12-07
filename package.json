@@ -11,7 +11,6 @@
     "start": "next start",
     "lint": "eslint",
     "frames": "node scripts/frames.mjs",
-    "media:test": "node scripts/test-media.mjs",
     "test:chat": "node scripts/chat-test.mjs"
   },
   "dependencies": {

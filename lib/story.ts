@@ -1,18 +1,25 @@
 export const sky = {
   eyebrow: "Residences in Noida · Demo project",
   lines: ["Your next address,", "one scroll away."],
-  sub: "[ONE LINE ABOUT THE PROJECT]",
+  sub: "2 and 3 BHK homes in Sector 150, Noida. One minute from the Expressway.",
 };
 
 export const tower = {
   eyebrow: "The tower",
-  title: "[NUMBER] floors. [NUMBER] homes.",
+  title: "20 floors. 80 homes.",
   titleEm: "Pick the light you wake up to.",
+};
+
+export const floors = {
+  eyebrow: "The building",
+  title: "Three parts.",
+  titleEm: "One address.",
   layers: [
-    { image: "2-top", name: "Upper floors", detail: "[UNIT TYPES] · [FLOOR RANGE]" },
-    { image: "3-middle", name: "Middle floors", detail: "[UNIT TYPES] · [FLOOR RANGE]" },
-    { image: "4-bottom", name: "Lower floors + podium", detail: "[AMENITIES] · [FLOOR RANGE]" },
+    { image: "2-top", name: "Upper floors", body: "The top of the tower, next to the rooftop garden. Widest views over the city.", facts: ["2 & 3 BHK", "Floors 15–20", "Rooftop garden"] },
+    { image: "3-middle", name: "Middle floors", body: "Deep balconies on every floor, with plants and glass railings.", facts: ["2 & 3 BHK", "Floors 7–14", "Green belt views"] },
+    { image: "4-bottom", name: "Lower floors + podium", body: "Double-height glass lobby, landscaped podium and a gated stone entrance.", facts: ["Clubhouse, pool, gym", "Floors 1–6", "Gated entrance"] },
   ],
+  cta: "See homes",
 };
 
 export const inside = {
@@ -37,35 +44,19 @@ export const daynight = {
   ],
 };
 
-export type Place = { id: string; kind: string; distance: string; x: number; y: number; route: string };
+export type Place = { id: string; kind: string; short: string; icon: "train" | "school" | "cross" | "bag" | "road"; distance: string; time: string; note: string; angle: number; ring: 1 | 2 | 3 };
 
 export const area = {
   eyebrow: "Neighbourhood",
-  title: "[NUMBER] minutes to",
+  title: "15 minutes to",
   titleEm: "everything that matters.",
-  note: "Illustrative map, not to scale. Distances confirmed per project.",
-  home: { x: 300, y: 300 },
-  roads: [
-    "M0 300 H600",
-    "M300 0 V600",
-    "M0 120 H600",
-    "M0 470 H600",
-    "M140 0 V600",
-    "M460 0 V600",
-    "M0 560 L600 40",
-  ],
-  lanes: [
-    "M0 210 H600", "M0 390 H600", "M60 0 V600", "M220 0 V600", "M380 0 V600", "M540 0 V600",
-  ],
-  parks: [
-    { x: 160, y: 320, w: 50, h: 60 },
-    { x: 400, y: 410, w: 50, h: 50 },
-  ],
+  note: "Sector 150, Noida. Approximate off-peak drive times, not to scale.",
+  rings: ["5 min", "10 min", "15 min"],
   places: [
-    { id: "metro", kind: "Metro station", distance: "[DISTANCE]", x: 460, y: 120, route: "M300 300 H380 V210 H460 V120" },
-    { id: "school", kind: "School", distance: "[DISTANCE]", x: 140, y: 210, route: "M300 300 V210 H140" },
-    { id: "hospital", kind: "Hospital", distance: "[DISTANCE]", x: 220, y: 470, route: "M300 300 V390 H220 V470" },
-    { id: "mall", kind: "Mall", distance: "[DISTANCE]", x: 540, y: 390, route: "M300 300 H460 V390 H540" },
-    { id: "expressway", kind: "Expressway", distance: "[DISTANCE]", x: 60, y: 508, route: "M300 300 H140 V439 L60 508" },
+    { id: "expressway", kind: "Noida–Greater Noida Expressway", short: "Expressway", icon: "road", distance: "1 km", time: "3 min", note: "Delhi on one side, Greater Noida on the other.", angle: 250, ring: 1 },
+    { id: "school", kind: "Schools", short: "Schools", icon: "school", distance: "2 km", time: "5 min", note: "Short school run in the morning.", angle: 160, ring: 1 },
+    { id: "metro", kind: "Sector 148 metro (Aqua Line)", short: "Metro", icon: "train", distance: "3.5 km", time: "8 min", note: "Daily office commute without the traffic.", angle: -55, ring: 2 },
+    { id: "hospital", kind: "Multi-speciality hospitals", short: "Hospitals", icon: "cross", distance: "7 km", time: "15 min", note: "Care close by when it matters most.", angle: 110, ring: 3 },
+    { id: "mall", kind: "Malls and dining", short: "Malls", icon: "bag", distance: "8 km", time: "15 min", note: "Groceries, movies and dinner nearby.", angle: 15, ring: 3 },
   ] satisfies Place[],
 };

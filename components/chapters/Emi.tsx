@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { formatInr } from "@/lib/units";
 
-const emi = (p: number, ratePa: number, years: number) => {
+export const emi = (p: number, ratePa: number, years: number) => {
   const r = ratePa / 1200;
   const n = years * 12;
   if (p <= 0 || n <= 0) return 0;

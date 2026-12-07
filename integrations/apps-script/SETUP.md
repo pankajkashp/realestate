@@ -1,6 +1,6 @@
 # Lead Sheet setup (owner, ~10 minutes)
 
-1. Open sheets.new (Google Sheets). Name it "AMBREL Leads".
+1. Open sheets.new (Google Sheets). Name it "MVP Leads".
 2. Menu: Extensions > Apps Script. Delete the sample code, paste all of Code.gs from this folder. Save.
 3. Left sidebar: Project Settings (gear) > Script Properties > Add:
    - SECRET = any long random text (keep it private, same value goes in .env.local)

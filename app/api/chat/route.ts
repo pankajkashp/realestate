@@ -3,6 +3,7 @@ import { systemPrompt } from "@/lib/chat/prompt";
 import { tools, runTool } from "@/lib/chat/tools";
 import { checkLimits, clientIp } from "@/lib/chat/rateLimit";
 import { findInventedNumbers, SAFE_LINE } from "@/lib/chat/guard";
+import { scopeReply } from "@/lib/chat/scope";
 import type { ChatTurn, LlmMessage, StreamLine, LlmProvider } from "@/lib/chat/types";
 
 const MAX_TURNS = 16;
@@ -23,7 +24,7 @@ const clean = (body: unknown): ChatTurn[] | null => {
 export async function POST(req: Request) {
   const limit = checkLimits(clientIp(req.headers));
   if (!limit.ok) {
-    const message = limit.reason === "ip" ? "Too many messages. Please try again in a few minutes, or call us." : "Concierge is resting for today. Please call or book a visit below.";
+    const message = limit.reason === "ip" ? "Too many messages. Please try again in a few minutes, or call us." : "MVP AI is resting for today. Please call or book a visit below.";
     return Response.json({ error: message }, { status: 429 });
   }
 
@@ -37,6 +38,12 @@ export async function POST(req: Request) {
   if (!turns) return Response.json({ error: "Bad request" }, { status: 400 });
   const sessionId = String((body as { sessionId?: unknown }).sessionId ?? "").slice(0, 64) || "anon";
 
+  const scoped = scopeReply(turns[turns.length - 1].text);
+  if (scoped) {
+    const lines: StreamLine[] = [{ type: "text", text: scoped }, { type: "done" }];
+    return new Response(lines.map((l) => JSON.stringify(l)).join("\n") + "\n", { headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store" } });
+  }
+
   const userText = turns.filter((t) => t.role === "user").map((t) => t.text).join(" ");
   const history: LlmMessage[] = turns.map((t) => (t.role === "user" ? { role: "user", text: t.text } : { role: "assistant", text: t.text }));
   const encoder = new TextEncoder();
@@ -45,14 +52,16 @@ export async function POST(req: Request) {
     async start(controller) {
       const send = (line: StreamLine) => controller.enqueue(encoder.encode(JSON.stringify(line) + "\n"));
       let provider: LlmProvider = getProvider();
+      if (process.env.NODE_ENV !== "production") console.info(`chat: provider ${provider.name}`);
       const transcript: ChatTurn[] = [...turns];
       try {
         for (let step = 0; step < MAX_STEPS; step++) {
           let res;
           try {
             res = await provider.complete({ system: systemPrompt(), messages: history, tools, maxTokens: MAX_TOKENS });
-          } catch {
+          } catch (err) {
             if (provider.name === "offline-rules") throw new Error("offline failed");
+            console.warn(`chat: ${provider.name} failed, using offline`, err instanceof Error ? err.message.slice(0, 200) : "");
             provider = fallbackProvider();
             res = await provider.complete({ system: systemPrompt(), messages: history, tools, maxTokens: MAX_TOKENS });
           }
@@ -71,7 +80,7 @@ export async function POST(req: Request) {
           }
         }
       } catch {
-        send({ type: "error", message: "Concierge is unavailable right now. Please call or book a visit below." });
+        send({ type: "error", message: "MVP AI is unavailable right now. Please call or book a visit below." });
       }
       send({ type: "done" });
       controller.close();

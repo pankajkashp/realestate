@@ -6,10 +6,10 @@ import { tokens } from "@/lib/tokens";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: `${site.brand} · Residences in ${site.city} (Demo)`,
+  title: `${site.brand} · ${site.fullName} · Residences in ${site.locality} (Demo)`,
   description: site.description,
   robots: { index: false, follow: false },
-  openGraph: { title: site.brand, description: site.description, type: "website" },
+  openGraph: { title: `${site.brand} · ${site.fullName}`, description: site.description, type: "website" },
 };
 
 export const viewport: Viewport = {

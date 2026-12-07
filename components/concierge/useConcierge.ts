@@ -9,7 +9,7 @@ export type ConciergeMessage = { role: "user" | "assistant"; text: string; units
 
 const greeting: ConciergeMessage = {
   role: "assistant",
-  text: "Tell me what you need: BHK, budget, facing. I will find it and show you. Hindi, English or Hinglish, all fine.",
+  text: "Hi, I am MVP AI. Tell me BHK, budget and facing, and I will find matching homes and show them on the tower. English, Hindi or Hinglish, all fine.",
 };
 
 const sessionId = () => {

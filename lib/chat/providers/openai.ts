@@ -18,11 +18,23 @@ const toMessages = (system: string, messages: LlmMessage[]): OaMsg[] => [
   }),
 ];
 
-export function openaiProvider(apiKey: string, model: string, baseUrl: string): LlmProvider {
+const PREFER = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "moonshotai/kimi-k2-instruct", "qwen/qwen3-32b", "grok-3-mini", "grok-4", "llama-3.1-8b-instant"];
+const picked = new Map<string, string>();
+
+async function pickModel(apiKey: string, root: string) {
+  const res = await fetch(`${root}/models`, { headers: { authorization: `Bearer ${apiKey}` } });
+  if (!res.ok) return undefined;
+  const ids: string[] = ((await res.json()).data ?? []).map((m: { id: string }) => m.id);
+  return PREFER.find((m) => ids.includes(m)) ?? ids.find((id) => !/whisper|tts|guard|embed|image|vision/i.test(id));
+}
+
+export function openaiProvider(apiKey: string, wanted: string, baseUrl: string): LlmProvider {
+  const root = baseUrl.replace(/\/$/, "");
   return {
-    name: `openai-compatible:${model}`,
+    name: `openai-compatible:${picked.get(root) ?? wanted}`,
     async complete(input: CompleteInput): Promise<LlmResponse> {
-      const res = await fetch(`${baseUrl.replace(/\/$/, "")}/chat/completions`, {
+      let model = picked.get(root) ?? wanted;
+      const call = () => fetch(`${root}/chat/completions`, {
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
         body: JSON.stringify({
@@ -33,7 +45,16 @@ export function openaiProvider(apiKey: string, model: string, baseUrl: string): 
           temperature: 0.3,
         }),
       });
-      if (!res.ok) throw new Error(`llm ${res.status}`);
+      let res = await call();
+      if (res.status === 404 && !picked.has(root)) {
+        const next = await pickModel(apiKey, root);
+        if (next && next !== model) {
+          picked.set(root, next);
+          model = next;
+          res = await call();
+        }
+      }
+      if (!res.ok) throw new Error(`llm ${res.status} ${new URL(root).host} ${(await res.text()).slice(0, 160)}`);
       const data = await res.json();
       const msg = data.choices?.[0]?.message ?? {};
       const toolCalls = (msg.tool_calls ?? []).map((c: { id: string; function: { name: string; arguments: string } }) => {

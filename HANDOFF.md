@@ -2,7 +2,7 @@
 
 ## Decisions (final unless I change them)
 - Project: fictional real-estate scroll site + AI Concierge that controls the site. Not a typical listings portal.
-- Codename TOWER, UI name AMBREL (fictional, swappable from one config).
+- Codename TOWER, UI name MVP · Most Valuable Property (renamed from AMBREL on 2026-12-07; lib/site.ts).
 - Stack and rules: see CLAUDE.md. Fresh project, no NOIR&GLOSS dependency.
 - Design: DESIGN.md tokens (sand / ink / dusk / amber, Instrument Serif + Schibsted Grotesk + DM Mono). Tokens are generated from DESIGN.md into app/tokens.css by scripts/tokens.mjs.
 - v1 uses frame-sequences. No Three.js. No Mapbox in v1 (drawn SVG map).
@@ -55,3 +55,22 @@ Phase 0 approved. Phase 1 approved (Chapters v2). Phase 2 approved. Phase 3 pipe
 - Chat: lib/chat (llm.ts picks gemini / openai-compatible / offline by env; offline rules work with no key). API /api/chat (NDJSON stream of text + typed ui events), /api/visit. Guards: per-IP 20/10min, CHAT_DAILY_CAP, 300 tokens, number guard (lib/chat/guard.ts). Leads -> LEAD_WEBHOOK_URL (integrations/apps-script) else .data/leads.jsonl. Tests: npm run test:chat.
 - UI kit in components/ui (Button, Chip, Tag, UnitCard, StickyBar, ConciergePanel, Icon), reused in later phases.
 - 2026-12-07 fixes from user review: global ScrollTrigger.refresh on body height change; reveals and map draw use IntersectionObserver (Visit was blank in Brave). Day/Night 420svh with holds at 07:00 / 18:30 / 22:00. Inside statement now overlays the last walk frame (portion 0.78, 520svh), separate black section removed. Tower 520svh, portion 0.42, layers start joined then split, 25svh each. Area map rebuilt: blocks, parks, labelled pins, expressway label, home label, compass; draws once on enter.
+- 2026-12-07 polish: preloader (tower floors light as first 12 sky frames load, 1.1-3.5 s, CSS fallback hide at 5 s), favicon + apple icon from tokens (app/icon.tsx). Chat renamed AMBREL AI (spark avatar, quick-reply chips, typing dots). lib/chat/scope.ts answers off-topic and injection server-side without calling the LLM; prompt scope tightened; 28/28 chat tests. Removed /boards, /lab, WordFill, lib/chapters, lib/contrast, test-media script; reference keyframes, inside part files and test layers moved to Trash.
+- 2026-12-07: Building breakdown moved out of Tower into its own chapter Floors (components/chapters/Floors.tsx, after Inside, 360svh, copy in lib/story.ts floors). Tower is now video only (280svh) so Sky > Tower > Balcony > Inside runs unbroken. Floors: joined tower splits, ruler 01-03, amber connector, big numeral, body, fact tags, progress tabs, See homes CTA. Preloader redrawn as a line drawing of the tower whose windows light up, then fades.
+- 2026-12-07: Brand renamed AMBREL -> MVP (Most Valuable Property): site.fullName, header lockup, hero lockup, preloader, footer, title, chat (MVP AI), map label. Preloader now sits on the first sky frame (clouds) with ink line drawing, so it dissolves straight into the hero.
+
+### 2026-12-07 · Neighbourhood + Homes redesign
+- Neighbourhood: proximity compass. MVP centre, 3 time rings ([TIME]), 5 places by icon. Scroll lights one place at a time (amber line + note); rows clickable. Mobile shows one place card. AreaMap.tsx removed.
+- Homes: tower picker (20 floors x 4 homes, lit = matches, amber = selected, dashed = booked), size chips, budget slider, facing + sort, result count, compact rows, selected-home panel with EMI hint, "Ask about it" (concierge:ask event) and "Book a visit". UnitCard.tsx removed. EMI calculator stays below.
+
+### 2026-12-07 · Placeholders filled
+- Location set to Sector 150, Noida (fictional builder "MVP Developers"). Rates from 2026 portal averages (~Rs 12,000–13,500 / sq ft).
+- data/units.json: 80 sample homes (20 floors x 4). 01 East 2BHK 1180, 02 North 2BHK 1215, 03 NE 3BHK 1580, 04 West 3BHK 1650. Rs 12,000/sq ft + Rs 60 per floor + facing premium. 44 available, rest booked/on-hold. Possession Dec 2027. All demo:true.
+- Story copy: 20 floors / 80 homes, floor ranges, amenities, drive times (Expressway 3 min, schools 5, metro Sector 148 8, hospitals 15, malls 15).
+- Footer: "RERA details shared at site visit" (no fake RERA id). Phone / WhatsApp still from env.
+- Chat prompt knows amenities and drive times; tests updated, 28/28.
+
+### 2026-12-07 · AI key live + README
+- getProvider reads LLM_API_KEY (or XAI/GROK/GROQ_API_KEY), picks xAI for xai- keys, else Groq. On 404 model_not_found it lists /models and picks an available one (Groq now: openai/gpt-oss-120b). Failures log status + reason and fall back to offline.
+- Free Groq tier hits 429 during the burst test run; offline fallback covers it. 27–28/28 with live AI.
+- README.md added.

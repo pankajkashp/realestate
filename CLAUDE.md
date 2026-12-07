@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Project: AMBREL (fictional demo brand, Noida). Cinematic scroll-driven real-estate site with an AI Concierge that controls the site.
+Project: MVP, Most Valuable Property (fictional demo brand, Noida). Cinematic scroll-driven real-estate site with an AI Concierge that controls the site.
 Codename: TOWER. Read order at session start: CLAUDE.md, HANDOFF.md, DESIGN.md, BRIEF.md, PROMPTS.md.
 
 ## Process
@@ -18,7 +18,7 @@ Codename: TOWER. Read order at session start: CLAUDE.md, HANDOFF.md, DESIGN.md, 
 - Study 2-3 references first, write takeaways, never copy.
 
 ## Content
-- Placeholders written plainly: [YOUR PRICE], [RERA NUMBER], [BUILDER NAME]. No invented specs or numbers.
+- Copy uses realistic Sector 150 Noida estimates (2026 asking rates, approx drive times), clearly marked demo / approximate. Never fake a RERA number, real builder or phone number.
 - Sample listing data is allowed only if flagged demo:true and shown with a "Sample listing" badge.
 - Short, persuasive, plain words. Format: problem, what the solution does, one result.
 - No real brand, builder, logo or project name. Generic subject only.

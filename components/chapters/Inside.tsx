@@ -33,6 +33,7 @@ export function Inside() {
       s.style.visibility = show > 0 ? "visible" : "hidden";
       const fill = range(p, WALK + 0.03, 0.97);
       s.querySelectorAll<HTMLElement>("[data-word]").forEach((w, i) => {
+        if (fill === 0 && w.style.opacity === "0.22") return;
         w.style.opacity = String(0.22 + 0.78 * clamp(fill * words.length - i));
       });
     }

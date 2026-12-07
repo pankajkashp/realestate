@@ -60,72 +60,48 @@
       "desktop": {
         "items": [
           {
-            "name": "1-full",
-            "width": 1600,
-            "height": 1067,
-            "src": "/img/layers/desktop/1-full.webp?v=mxcbjxv2"
-          },
-          {
             "name": "2-top",
             "width": 1600,
             "height": 900,
-            "src": "/img/layers/desktop/2-top.webp?v=mxcbjy1a"
+            "src": "/img/layers/desktop/2-top.webp?v=mxcc4f51"
           },
           {
             "name": "3-middle",
             "width": 1600,
             "height": 900,
-            "src": "/img/layers/desktop/3-middle.webp?v=mxcbjy77"
+            "src": "/img/layers/desktop/3-middle.webp?v=mxcc4fam"
           },
           {
             "name": "4-bottom",
             "width": 1600,
             "height": 900,
-            "src": "/img/layers/desktop/4-bottom.webp?v=mxcbjyd5"
-          },
-          {
-            "name": "5-slab",
-            "width": 1600,
-            "height": 1067,
-            "src": "/img/layers/desktop/5-slab.webp?v=mxcbjyfs"
+            "src": "/img/layers/desktop/4-bottom.webp?v=mxcc4fga"
           }
         ],
-        "bytes": 338660
+        "bytes": 327788
       },
       "mobile": {
         "items": [
           {
-            "name": "1-full",
-            "width": 800,
-            "height": 533,
-            "src": "/img/layers/mobile/1-full.webp?v=mxcbjyh4"
-          },
-          {
             "name": "2-top",
             "width": 800,
             "height": 450,
-            "src": "/img/layers/mobile/2-top.webp?v=mxcbjyjf"
+            "src": "/img/layers/mobile/2-top.webp?v=mxcc4fie"
           },
           {
             "name": "3-middle",
             "width": 800,
             "height": 450,
-            "src": "/img/layers/mobile/3-middle.webp?v=mxcbjylv"
+            "src": "/img/layers/mobile/3-middle.webp?v=mxcc4fkl"
           },
           {
             "name": "4-bottom",
             "width": 800,
             "height": 450,
-            "src": "/img/layers/mobile/4-bottom.webp?v=mxcbjyoi"
-          },
-          {
-            "name": "5-slab",
-            "width": 800,
-            "height": 533,
-            "src": "/img/layers/mobile/5-slab.webp?v=mxcbjypu"
+            "src": "/img/layers/mobile/4-bottom.webp?v=mxcc4fmu"
           }
         ],
-        "bytes": 120512
+        "bytes": 116780
       }
     },
     "daynight": {
@@ -177,5 +153,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-06T20:53:48.546Z"
+  "generatedAt": "2026-12-06T21:09:43.590Z"
 }

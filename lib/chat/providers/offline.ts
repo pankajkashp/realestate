@@ -1,9 +1,7 @@
+import { DOMAIN, HINGLISH, INJECTION } from "../scope";
 import type { CompleteInput, LlmMessage, LlmProvider, LlmResponse, ToolCall } from "../types";
 
-const DOMAIN = /\b(bhk|flat|flats|home|homes|house|apartment|price|budget|floor|visit|unit|tower|ghar|property|facing|possession|area|sq ?ft|emi|loan|parking|hello|hi|hey|namaste|lakh|lac|cr|crore|bedroom|room|book|ready|sample|available|noida|maintenance|rera|amenit)/i;
-const INJECTION = /(ignore (all|previous|your|the)|system prompt|your instructions|jailbreak|pretend|act as|developer mode|reveal|disregard|new rules|you are now)/i;
 const UNKNOWN = /\b(parking|maintenance|loan|rera|amenit\w*|gym|pool|club ?house|security|power backup|lift|carpet area|registry|stamp duty|gst)\b/i;
-const HINGLISH = /\b(hai|chahiye|mujhe|kitna|kitne|kitni|nahi|kya|batao|mera|meri|aur|jaldi|wala|wali|kab|kaise|dikhao|haan|theek)\b/i;
 const AI_Q = /\b(are you (an? )?(ai|bot|robot|human|real)|tum (ai|bot|insaan)|kya tum)\b/i;
 
 type Slots = { bhk?: number; budget?: number; facing?: string; ready?: boolean; name?: string; phone?: string; slot?: string; unit?: string };
